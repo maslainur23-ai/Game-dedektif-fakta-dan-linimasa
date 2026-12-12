@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detektif Fakta dan Linimasa: Jejak Pahlawan</title>
+<meta name="claude:search" content="Game edukatif interaktif Bahasa Indonesia tentang teks biografi untuk kelas X. Pemain menyelesaikan dua pos: membedakan fakta, opini, dan sumber tepercaya, lalu mengurutkan linimasa tokoh dan memilih konjungsi, sambil mengumpulkan bintang. Tampilan merah, emas, dan krem seperti papan petualangan; mirip permainan kuis kartu.">
+<style>
+:root{--red:#b3261e;--red2:#e0453a;--gold:#f2b705;--cream:#fff7e6;--ink:#2b1d16;--teal:#117a8b;--green:#2e8b57;--card:#fff;--line:#ead9b8}
+@media (prefers-color-scheme:dark){:root{--cream:#1d1612;--ink:#fbeedd;--card:#2a201a;--line:#4a3a2e}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(135deg,var(--red),#7a1410);color:#fff;padding:22px 18px 30px;text-align:center;position:relative}
+header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;background:var(--cream);border-radius:14px 14px 0 0}
+header small{letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-size:12px}
+header h1{margin:4px 0 2px;font-size:26px}
+header p{margin:0;opacity:.9;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:6px 16px 60px}
+.path{display:flex;align-items:center;justify-content:space-between;margin:12px 0 18px;position:relative}
+.path:before{content:"";position:absolute;left:8%;right:8%;top:20px;height:6px;background:var(--line);border-radius:3px;z-index:0}
+.node{z-index:1;text-align:center;flex:1;font-size:11px}
+.node b{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 3px;border-radius:50%;background:var(--card);border:3px solid var(--line);font-size:20px}
+.node.on b{border-color:var(--red);background:var(--gold);transform:scale(1.12)}
+.node.done b{border-color:var(--green);background:#d9f2e3}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 0 var(--line)}
+.tag{display:inline-block;background:var(--teal);color:#fff;border-radius:99px;padding:2px 12px;font-size:12px;font-weight:600}
+h2{margin:8px 0;font-size:21px}
+.q{font-size:18px;margin:10px 0 14px;font-weight:600}
+.quote{border-left:5px solid var(--gold);background:rgba(242,183,5,.12);padding:12px 14px;border-radius:0 12px 12px 0;font-size:18px}
+.opts{display:grid;gap:10px;margin-top:14px}
+button{font:inherit;cursor:pointer}
+.opt{padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--red2)}
+.opt.ok{background:#d9f2e3;border-color:var(--green);color:#14391f}
+.opt.no{background:#fde0dd;border-color:var(--red2);color:#5b120d}
+.big{width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:17px;box-shadow:0 4px 0 #7a1410}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 #7a1410}
+.big.alt{background:var(--teal);box-shadow:0 4px 0 #0a4d58}
+.ghost{background:none;border:2px solid var(--line);color:var(--ink);padding:10px 14px;border-radius:12px;font-weight:600}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:15px;background:rgba(17,122,139,.12)}
+.stars{font-size:34px;letter-spacing:4px;text-align:center}
+input[type=text],textarea{width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:84px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{padding:10px 12px;border-radius:12px;border:2px dashed var(--red2);background:var(--card);color:var(--ink);font-weight:600;text-align:left}
+.chip:disabled{opacity:.35}
+.seq{min-height:54px;border:2px solid var(--line);border-radius:14px;padding:8px;display:grid;gap:6px;background:rgba(242,183,5,.1)}
+.seq div{background:var(--gold);color:#2b1d16;border-radius:10px;padding:8px 10px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left}
+details{margin:10px 0;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--gold)}
+</style>
+<header>
+<small>Media Pembelajaran · Teks Biografi · Kelas X (Fase E)</small>
+<h1>🔍 Detektif dan Linimasa</h1>
+<p>Jejak Pahlawan · Dua pos, satu misi</p>
+</header>
+<main id="app"></main>
+<script>
+var P=[
+{n:'Detektif Fakta',h:["Apakah pernyataan itu dapat dibuktikan?", "Waspadai kata penilaian seperti “paling” dan “terbaik”; periksa apakah sumber memuat penulis atau lembaga dan tahun."],ic:'🔍',tag:'Pos 1',goal:'Selidiki pernyataan dan sumber. Fakta dapat dibuktikan, opini adalah penilaian.',tasks:[
+ {t:'c',q:'“Hari kelahirannya diperingati sebagai Hari Pendidikan Nasional.”',o:['Fakta (periksa pada dua sumber)','Opini'],a:0,w:'Dapat dibuktikan, tetapi tetap periksa pada minimal dua sumber tepercaya.'},
+ {t:'c',q:'“Ia adalah tokoh pendidikan paling hebat di dunia.”',o:['Fakta (periksa pada dua sumber)','Opini'],a:1,w:'Kata “paling hebat” adalah penilaian yang tidak dapat dibuktikan secara objektif.'},
+ {t:'c',q:'“Ia mendirikan Perguruan Taman Siswa pada 1922.”',o:['Fakta (periksa pada dua sumber)','Opini'],a:0,w:'Ada tahun dan peristiwa yang dapat ditelusuri.'},
+ {t:'c',q:'“Ki Hajar Dewantara adalah guru terbaik sepanjang masa.”',o:['Fakta (periksa pada dua sumber)','Opini'],a:1,w:'“Terbaik sepanjang masa” adalah pendapat.'},
+ {t:'c',q:'Kartu sumber: unggahan media sosial tanpa nama penulis dan tanpa tanggal.',o:['Tepercaya','Diragukan'],a:1,w:'Tidak dapat ditelusuri dan tidak dapat dipertanggungjawabkan.'},
+ {t:'c',q:'Kartu sumber: artikel yang mencantumkan nama lembaga, penulis, dan tahun terbit.',o:['Tepercaya','Diragukan'],a:0,w:'Identitas sumbernya jelas sehingga dapat ditelusuri.'}]},
+{n:'Linimasa & Konjungsi',h:["Perhatikan angka tahun pada tiap peristiwa.", "“Setelah” dan “sebelum” menunjukkan urutan waktu; “karena” menunjukkan sebab."],ic:'⏳',tag:'Pos 2',goal:'Urutkan peristiwa, lalu hubungkan dengan konjungsi yang tepat.',tasks:[
+ {t:'o',q:'Ketuk peristiwa satu per satu dari yang paling awal.',items:[['Menulis artikel yang membuatnya diasingkan',1913],['Wafat di Yogyakarta',1959],['Lahir',1889],['Mendirikan Taman Siswa',1922]],w:'Urutan yang benar: 1889, 1913, 1922, 1959.'},
+ {t:'c',q:'“.......... kembali ke tanah air, ia mendirikan Taman Siswa.”',o:['Setelah','Karena','Sehingga'],a:0,w:'Menunjukkan urutan waktu, jadi konjungsi temporal: setelah.'},
+ {t:'c',q:'Konjungsi temporal manakah yang menyatakan urutan waktu?',o:['sebelum','tetapi','karena'],a:0,w:'“Sebelum”, “setelah”, “kemudian”, dan “ketika” adalah konjungsi temporal.'}]}
+];
+var S,hn=0,app=document.getElementById('app');
+function init(){S={team:'',pi:-1,ti:0,right:[0,0],total:[0,0],ans:null,seq:[],note:'',ref1:'',ref2:''};draw()}
+function stars(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
+function starsOf(i){var r=S.total[i]?S.right[i]/S.total[i]:0;return r>=1?3:r>=.6?2:1}
+function pathHtml(){return '<div class="path">'+P.map(function(p,i){var c=S.pi>i||S.pi===99?'done':S.pi===i?'on':'';return '<div class="node '+c+'"><b>'+(c==='done'?'✔':p.ic)+'</b>'+p.tag+'</div>'}).join('')+'</div>'}
+function draw(){
+ if(S.pi===-1)return start();
+ if(S.pi===99)return finish();
+ var p=P[S.pi],t=p.tasks[S.ti],h=pathHtml();
+ if(S.ti>=p.tasks.length)return recap(h);
+ h+='<div class="card"><span class="tag">'+p.tag+' · '+p.n+'</span><h2>'+p.ic+' Misi: '+p.goal.split('.')[0]+'</h2><div class="bar"><i style="width:'+(S.ti/p.tasks.length*100)+'%"></i></div><small>Soal '+(S.ti+1)+' dari '+p.tasks.length+'</small>';
+ if(t.t==='c'){h+='<div class="'+(t.q.charAt(0)==='“'?'quote':'q')+'">'+t.q+'</div><div class="opts">'+t.o.map(function(o,i){var cl='';if(S.ans!==null){if(i===t.a)cl=' ok';else if(i===S.ans)cl=' no'}return '<button class="opt'+cl+'" '+(S.ans!==null?'disabled':'')+' onclick="pick('+i+')">'+o+'</button>'}).join('')+'</div>';
+  if(S.ans!==null)h+='<div class="fb">'+(S.ans===t.a?'✅ Tepat! ':'❌ Belum tepat. ')+t.w+'</div><button class="big" onclick="next()">Lanjut ➜</button>'}
+ else if(t.t==='o'){var done=S.ans!==null;h+='<div class="q">'+t.q+'</div><div class="chips">'+t.items.map(function(it,i){return '<button class="chip" '+(S.seq.indexOf(i)>-1||done?'disabled':'')+' onclick="add('+i+')">'+it[0]+'</button>'}).join('')+'</div><div class="seq">'+(S.seq.length?S.seq.map(function(i,n){return '<div>'+(n+1)+'. '+t.items[i][0]+(done?' ('+t.items[i][1]+')':'')+'</div>'}).join(''):'<span>Urutanmu muncul di sini…</span>')+'</div>';
+  if(!done){h+='<button class="big alt" '+(S.seq.length<t.items.length?'disabled style="opacity:.4"':'')+' onclick="check()">Periksa urutan</button><button class="ghost" style="margin-top:10px" onclick="S.seq=[];draw()">Ulangi</button>'}
+  else h+='<div class="fb">'+(S.ans===1?'✅ Tepat! ':'❌ Belum tepat. ')+t.w+'</div><button class="big" onclick="next()">Lanjut ➜</button>'}
+ else{h+='<div class="q">'+t.q+'</div><textarea id="note" placeholder="Tulis jawabanmu di sini…" '+(S.ans!==null?'disabled':'')+'>'+S.note+'</textarea>';
+  if(S.ans===null)h+='<button class="big alt" onclick="S.note=document.getElementById(\'note\').value;S.ans=0;draw()">Cocokkan dengan kunci</button>';
+  else h+='<div class="fb"><b>Kunci:</b> '+t.key+'</div><p>Apakah jawabanmu memuat nilai <b>dan</b> alasan?</p><div class="opts"><button class="opt" onclick="self(1)">Ya, sudah</button><button class="opt" onclick="self(0)">Belum, perlu diperbaiki</button></div>'}
+ if(S.ans===null){h+='<div style="margin-top:14px"><button class="ghost" onclick="hint()" '+(hn>=2?'disabled':'')+'>💡 Kartu petunjuk ('+hn+'/2)</button>'+(hn?'<div class="fb">'+p.h.slice(0,hn).map(function(x,i){return '<b>Petunjuk '+(i+1)+':</b> '+x}).join('<br>')+'</div>':'')+'</div>'}
+ h+='</div>';app.innerHTML=h;if(!hn)window.scrollTo(0,0)}
+function start(){app.innerHTML='<div class="card"><span class="tag">Selamat datang, tim!</span><h2>Siap menyelidiki jejak pahlawan?</h2><p>Selesaikan <b>2 pos</b> bersama timmu. Setiap pos memberi <b>1–3 bintang</b> berdasarkan ketepatan. Tujuan utama: belajar, bukan mengalahkan tim lain.</p><label for="tm"><b>Nama tim</b> (pakai nama tokoh pahlawan)</label><input id="tm" type="text" placeholder="Contoh: Tim Kartini" maxlength="40"><button class="big" onclick="S.team=document.getElementById(\'tm\').value.trim()||\'Tim tanpa nama\';S.pi=0;draw()">Mulai Petualangan 🚩</button></div><div class="card"><b>Peta misi</b><table><tr><td>🔍 Pos 1</td><td>Detektif Fakta (fakta, opini, sumber tepercaya)</td></tr><tr><td>⏳ Pos 2</td><td>Linimasa dan Konjungsi (kronologi dan konjungsi temporal)</td></tr></table><details><summary><b>Untuk guru</b></summary><p>Kartu memakai fakta pada contoh teks biografi Ki Hajar Dewantara. Pos 1 mendukung TP 1 (memeriksa sumber dan informasi), Pos 2 mendukung TP 2 dan TP 3 (kronologi kerangka dan kaidah kebahasaan). Game dimainkan dalam alokasi waktu yang sudah ada dan bersifat latihan, tidak dihitung dalam nilai akhir.</p></details></div>'}
+function pick(i){hn=0;var t=P[S.pi].tasks[S.ti];S.ans=i;S.total[S.pi]++;if(i===t.a)S.right[S.pi]++;draw()}
+function add(i){S.seq.push(i);draw()}
+function check(){var t=P[S.pi].tasks[S.ti],ok=true;for(var n=1;n<S.seq.length;n++)if(t.items[S.seq[n]][1]<t.items[S.seq[n-1]][1])ok=false;S.ans=ok?1:0;S.total[S.pi]++;if(ok)S.right[S.pi]++;draw()}
+function self(v){S.total[S.pi]++;if(v)S.right[S.pi]++;next()}
+function hint(){if(hn<2)hn++;draw()}
+function next(){hn=0;S.ti++;S.ans=null;S.seq=[];draw()}
+function recap(h){var p=P[S.pi],n=starsOf(S.pi),last=S.pi===P.length-1;
+ h+='<div class="card" style="text-align:center"><span class="tag">'+p.tag+' selesai</span><h2>'+p.ic+' '+p.n+'</h2><div class="stars" style="color:var(--gold)">'+stars(n)+'</div><p>Benar <b>'+S.right[S.pi]+'</b> dari <b>'+S.total[S.pi]+'</b>.</p>';
+ h+='<button class="big" onclick="S.pi='+(last?99:S.pi+1)+';S.ti=0;draw()">'+(last?'Lihat Lembar Misi 📜':'Ke '+P[S.pi+1].tag+' ➜')+'</button></div>';app.innerHTML=h;window.scrollTo(0,0)}
+function finish(){var sum=0,i,rows='',txt='LEMBAR MISI – '+S.team+'\n';for(i=0;i<P.length;i++){var n=starsOf(i);sum+=n;rows+='<tr><td>'+P[i].tag+'</td><td>'+P[i].n+'</td><td>'+S.right[i]+'/'+S.total[i]+'</td><td style="color:var(--gold)">'+stars(n)+'</td></tr>';txt+=P[i].tag+' '+P[i].n+': '+S.right[i]+'/'+S.total[i]+' benar, '+n+' bintang\n'}
+ txt+='Total bintang: '+sum+' dari '+(3*P.length)+'\n';
+ app.innerHTML=pathHtml()+'<div class="card"><span class="tag">Misi tuntas 🏆</span><h2>Lembar Misi: '+S.team+'</h2><table><tr><th>Pos</th><th>Nama</th><th>Benar</th><th>Bintang</th></tr>'+rows+'</table><p class="stars" style="color:var(--gold)">Total ★ '+sum+' / '+(3*P.length)+'</p></div><div class="card"><b>Refleksi tim</b><p>Hal yang paling dipahami dari permainan ini:</p><textarea id="r1" placeholder="Tulis di sini…"></textarea><p>Bagian yang masih sulit dan rencana perbaikan:</p><textarea id="r2" placeholder="Tulis di sini…"></textarea><button class="big alt" id="cp">Salin Lembar Misi</button><button class="ghost" style="margin-top:10px;width:100%" onclick="init()">Main lagi</button><p id="msg" style="font-size:14px"></p></div>';
+ document.getElementById('cp').onclick=function(){var t2=txt+'Dipahami: '+document.getElementById('r1').value+'\nMasih sulit/rencana: '+document.getElementById('r2').value;var m=document.getElementById('msg');try{navigator.clipboard.writeText(t2).then(function(){m.textContent='Tersalin. Tempel ke Lembar Misi atau kirim ke guru.'},function(){m.textContent='Salin manual: tahan teks lalu salin.'})}catch(e){m.textContent='Salin manual dari hasil di atas.'}};window.scrollTo(0,0)}
+init();
+</script>
+</body>
+</html>
